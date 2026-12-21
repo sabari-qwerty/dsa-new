@@ -1,0 +1,75 @@
+# DSA Progress Tracker
+
+Source: Must-do_Learning_Path.xlsx (150 problems, M0-M18). Language: Python.
+Status: Not started / Solving / Revise / Done.
+
+## Section 1: M0 Recursion Warm-up
+| # | Problem | Status | Solution |
+|---|---|---|---|
+| 1 | Print numbers 1 -> N | Revise (print-after-call answered; swap in Version B and N=5000 options still open) | M0/01_print_1_to_n.py |
+| 2 | Sum of first N natural numbers | Revise (open: Q13, 6c, 14, 17, tail-rec) | M0/02_sum_n.py |
+| 3 | Factorial | Done | M0/03_factorial.py |
+| 4 | Reverse String | Done (revise comparison direction) | M0/04_reverse_string.py |
+| 5 | Palindrome check (recursive) | Done (revise Q44 no-return, comparison counting) | M0/05_palindrome.py |
+
+## Section 2: M1 Backtracking
+| # | Problem | Status | Solution |
+|---|---|---|---|
+| 6 | Generate all subsequences of a string | Revise (recursion version passes all tests; Q12-Q15 open) | M1/01_subsequences.py |
+| 7 | Subsets | Done (revise copy + pop/backtrack) | M1/02_subsets.py |
+
+## Struggle log (used for revision)
+Each entry: problem, where I struggled, and the question to ask me at revision time.
+
+### P1 Print 1 -> N
+- **Print before vs after the recursive call.** (Answered later in P2 session: after-call prints 1 2 3.) Earlier never answered the order experiment, even after 3 prompts. Revision Q: "Print before the call gives what for N=3? After the call? Why?"
+- **Swap lines in Version B** (recursive call before print). Gave a correct description of Version B but did not answer the swap. Revision Q: "What does recursion_up(1,3) print if the call comes before the print?"
+- **Recursion limit.** Said 1001; it is 1000 by default. Open: what does recursion(5000) do, and can the limit be changed (sys.setrecursionlimit)? Revision Q: "What happens at N=5000 in Python and what are your options?"
+- **Stack frames vs "returning the space".** Terminology slip: returning pops frames. Revision Q: "Explain calling phase vs returning phase using the call stack."
+- **N <= 0 output.** Said "return 0". It prints nothing; the function just returns. Revision Q: "What does the function output for N=-5?"
+- **Habit:** I tend to skip questions that were asked. Answer each numbered question.
+
+### P2 Sum of first N
+- **Recursion limit again (said 1001 in P1 and P2; 10,000 once).** Limit is 1000 (now solid); function name sys.setrecursionlimit told twice, user said "don't know" - re-ask at revision. Error named "memory full"; it is RecursionError. Revision Q: "Default limit, error name, and which function raises it?"
+- **Tail recursion labels swapped (3 asks, still unresolved).** Describes "compute backwards on return" correctly but names it tail recursion; that is NON-tail. Rule: tail = recursive call is the last thing, nothing attached to it. Revision Q: "Which of the two versions is tail recursive and why?"
+- **Base case direction.** Proposed `n >= 0` to fix `n == 0`; correct is `n <= 0`. Revision Q: "What does f(3) return with base case n >= 0?"
+- **Open, never answered:** O(1) formula n(n+1)/2 (Q13); setrecursionlimit (6c); print-order from P1 (Q14).
+- Strength: designed both versions (parameter vs return) on own, dropped the extra `count` parameter.
+
+- **P3 prep: 0! = 0 mistake** (fixed; wrote fact and fact_tail correctly afterwards, applied tail rule). Said 1! = 1 x 0 = 0. Identity for product is 1 (sum base 0, product base 1). Revision Q: "What does factorial base case return and why not 0?"
+
+### P4 Reverse String
+- **Comparison direction slips again.** Wrote base case `L <= R` (reversed), then fixed to `L >= R`. Loop condition `L <= R` works but is the flipped form of the base case. Same family as P2 `n >= 0`. Revision Q: "Recursion stops when ___; loop continues while ___."
+- **Copied 'List after' column without updating** after swap in trace table. Revision Q: "Trace [a,b,c,d] showing the list after each swap."
+- **Indentation slip** on swap line.
+- Q24 (in place), Q37 and Q38 answered correctly at the end.
+- Strength: found the two-pointer idea alone, swap `a, b = b, a`, empty-list trace, O(n) time/space correct.
+
+### P5 Palindrome
+- **Missing `return` on recursive call.** Described the stack behaviour well but missed the result is discarded. First answer to Q44 was "True"; correct is None (second try). Only palindromes hit the bug; mismatches still return False. Revision Q: "What does is_pal('madam') give if the recursive line has no return?"
+- **Counting comparisons.** Said 'abca' takes 1 comparison; it is 2 (a/a matches, then b/c fails). A match still counts. Revision Q: "How many comparisons for 'abca', and why not 1?"
+- **Return value at mismatch** not stated at first (said "not a palindrome", not `False`). Skipped Q41 once before answering.
+- Strengths: got `L >= R` stop condition right (previous slips were this family), code correct first try, 'aca' as 1-comparison example. Tests lacked edge cases until prompted.
+
+### P6 Generate all subsequences
+- **Subsequence vs substring.** First said subsequence "has any order"; correct: relative order kept, gaps allowed. Substring = contiguous. Revision Q: "Is 'ac' / 'ba' a substring or subsequence of 'abc'?"
+- **Counting.** Answered 26 for n=5 (correct 32 = 2^n). Got 16 and 32 after prompting. Revision Q: "Why does each new character double the count?" (answered: skip or keep).
+- **Building the table.** First grouped by first character instead of 'list so far'; row b missed "", row c was split into pieces. Fixed on third try. Revision Q: "Build the list after a, b, c using the doubling rule."
+- **Recursion depth.** Mentioned 1000 stack frames for a 20-char input; depth is n+1, the real limit is 2^n output size. Revision Q: "What is the main cost for large n?"
+- **Loop version bugs.** Printed instead of returning (returns None); stray call left at bottom of file. Same stray call came back in the recursion version. The loop version file was overwritten by the recursion version (saved in wrong file). Revision Q: "Rewrite the loop version with a return."
+- **Open, never answered:** Q8 (2^20), Q9 (time/memory/depth), Q12 (tree for 'ab'), Q13 (why append works with no return), Q14 (levels, complexity), Q15 (sub=[] inside helper), plus carried-over Q5 (tail recursion) and Q6 (print order).
+- Decision: keep duplicates (always 2^n results); Subsets II revisits this.
+- Strengths: wrote the pick/not-pick recursion correctly and it passed all 7 tests; clear base case [""] reasoning; understood why appending to the list being looped over never ends.
+
+### P7 Subsets
+- **Skipped Steps 1-5** (said same as P6); went straight to code. Fine, but the two bugs below were exactly what the skipped steps would have caught.
+- **No copy on append.** `res.append(arr)` stores the shared list. Fixed to `arr.copy()` after hint. Revision Q: "Why does `res.append(path)` give 8 identical lists, and what do you write instead?"
+- **No undo (backtracking).** Did not know how to undo the pick; needed `pop()` explained. Placed it after the recursive call correctly. Revision Q: "What is path after the pick branch returns, and why must pop come after the call, not before?"
+- **Stray calls** `print(subsets(...))` at the bottom again (3rd time, also a debug print in the helper). Revision: remove before running tests.
+- **Open, never answered:** Q1-Q5 of Step 1 (subset definition, same/different vs subsequences, count 2^n, tree for 'ab', why append needs no return), hand trace of [1,2], and the (a)/(b) pop-placement question was answered only by the code.
+- Strengths: skip-then-pick recursion and base case right first try; `subsets([])` returns `[[]]` handled with no special case.
+
+## Concepts mastered
+- Base case n <= 0 prevents infinite recursion on negatives.
+- Subsequence count is 2^n (skip or keep per character); pick/not-pick tree has n+1 levels.
+- Recursion costs O(N) stack space; loop is O(1). Python has no tail-call optimization.
