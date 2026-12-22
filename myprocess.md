@@ -17,6 +17,7 @@ Status: Not started / Solving / Revise / Done.
 |---|---|---|---|
 | 6 | Generate all subsequences of a string | Revise (recursion version passes all tests; Q12-Q15 open) | M1/01_subsequences.py |
 | 7 | Subsets | Done (revise copy + pop/backtrack) | M1/02_subsets.py |
+| 8 | Subsets II | Done (independent set-based solution tested; revise duplicate skipping) | temp/subsets2.py |
 
 ## Struggle log (used for revision)
 Each entry: problem, where I struggled, and the question to ask me at revision time.
@@ -68,6 +69,15 @@ Each entry: problem, where I struggled, and the question to ask me at revision t
 - **Stray calls** `print(subsets(...))` at the bottom again (3rd time, also a debug print in the helper). Revision: remove before running tests.
 - **Open, never answered:** Q1-Q5 of Step 1 (subset definition, same/different vs subsequences, count 2^n, tree for 'ab', why append needs no return), hand trace of [1,2], and the (a)/(b) pop-placement question was answered only by the code.
 - Strengths: skip-then-pick recursion and base case right first try; `subsets([])` returns `[[]]` handled with no special case.
+
+### P8 Subsets II
+- **What a subset is.** Thought subsets were a range (1..10) and said `[1,10]` is not a subset; also treated order as mattering (`[2,1]`). Listed 9 subsets for `[1,2,2]` (extra 1). Revision Q: "Is [1,10] a subset of [1,2,10]? Is [10,1] different from [1,10]? Which values can appear?"
+- **Assumed input sorted** from Example 1. Decision: never assume sorted unless stated; we sort ourselves.
+- **Asked for interviewer answers, then full solution** after Steps 1-4; never answered Q4, Q5, Q8. Revision Q: "Why sort first? Explain skip rule i > start and nums[i]==nums[i-1], and why i == start is allowed."
+- **Open, never answered:** Q12-Q14 (why sort, why [1,2,2] allowed, output for [2,2,2]), set cost (thought O(n^2); it is O(n) per subset), Step 1 Q3-Q5 (which results repeat, why second 2 causes it, 6 vs 8), Step 2-4 Q1, Q3-Q9 (esp. [2,2,2], 6 unique subsets, brute-force idea, cost).
+
+- **Follow-up attempt.** Wrote a set-based solution from scratch in `temp/subsets2.py`. It sorts the input in place, explores every pick-or-skip branch, and deduplicates tuples at the leaves. This takes O(n·2ⁿ) time on average.
+- **Verification.** Passed all 7 unit tests and 1,095 additional inputs checked against an independent combinations implementation. Practice cases included unsorted distinct values, all-equal values, and unsorted duplicates. Also reviewed singleton, negative values with zero, and the 10-element boundary. Check the actual subset contents as well as the count.
 
 ## Concepts mastered
 - Base case n <= 0 prevents infinite recursion on negatives.
