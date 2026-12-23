@@ -18,6 +18,7 @@ Status: Not started / Solving / Revise / Done.
 | 6 | Generate all subsequences of a string | Revise (recursion version passes all tests; Q12-Q15 open) | M1/01_subsequences.py |
 | 7 | Subsets | Done (revise copy + pop/backtrack) | M1/02_subsets.py |
 | 8 | Subsets II | Done (independent set-based solution tested; revise duplicate skipping) | temp/subsets2.py |
+| 9 | Letter Combinations of a Phone Number | Done (all 8 tests + exhaustive check pass; revise empty-input guard) | M1/04_letter_combinations.py |
 
 ## Struggle log (used for revision)
 Each entry: problem, where I struggled, and the question to ask me at revision time.
@@ -78,6 +79,13 @@ Each entry: problem, where I struggled, and the question to ask me at revision t
 
 - **Follow-up attempt.** Wrote a set-based solution from scratch in `temp/subsets2.py`. It sorts the input in place, explores every pick-or-skip branch, and deduplicates tuples at the leaves. This takes O(n·2ⁿ) time on average.
 - **Verification.** Passed all 7 unit tests and 1,095 additional inputs checked against an independent combinations implementation. Practice cases included unsorted distinct values, all-equal values, and unsorted duplicates. Also reviewed singleton, negative values with zero, and the 10-element boundary. Check the actual subset contents as well as the count.
+
+### P9 Letter Combinations of a Phone Number
+- **Path type (fixed with `"".join(path)`).** Reused the Subsets list path, so it returns `[['a','d'], ...]` instead of `['ad', ...]`. Revision Q: "The problem asks for strings. How do you turn the path into one, or build a string instead?"
+- **Empty input (fixed with `if len(digits) == 0: return []`).** `""` returned `[[]]`; it should return `[]`. Revision Q: "Why does the base case fire immediately for an empty input, and how do you guard it?"
+- **Stray print** at the bottom again (4th and 5th time).
+- **Complexity.** Asked for the explanation instead of deriving it. O(n·4^n) time, O(n) extra space plus output. Revision Q: "Why 4^n and not 3^n, and where does the extra factor of n come from?"
+- Strengths: Steps 1-5 answered well (counts 9/16/12/27, the [""] start, fresh list vs infinite loop, DFS one branch at a time); recursion, keypad map, and backtracking (append/recurse/pop) correct on first try.
 
 ## Concepts mastered
 - Base case n <= 0 prevents infinite recursion on negatives.
