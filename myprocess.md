@@ -19,6 +19,7 @@ Status: Not started / Solving / Revise / Done.
 | 7 | Subsets | Done (revise copy + pop/backtrack) | M1/02_subsets.py |
 | 8 | Subsets II | Done (independent set-based solution tested; revise duplicate skipping) | temp/subsets2.py |
 | 9 | Letter Combinations of a Phone Number | Done (all 8 tests + exhaustive check pass; revise empty-input guard) | M1/04_letter_combinations.py |
+| 10 | Combinations | Done (all 10 tests pass; revise start index i vs num+1, dry run first) | M1/05_combinations.py |
 
 ## Struggle log (used for revision)
 Each entry: problem, where I struggled, and the question to ask me at revision time.
@@ -30,6 +31,7 @@ Each entry: problem, where I struggled, and the question to ask me at revision t
 - **Stack frames vs "returning the space".** Terminology slip: returning pops frames. Revision Q: "Explain calling phase vs returning phase using the call stack."
 - **N <= 0 output.** Said "return 0". It prints nothing; the function just returns. Revision Q: "What does the function output for N=-5?"
 - **Habit:** I tend to skip questions that were asked. Answer each numbered question.
+- **Habit (P10):** Dry-run before running, especially when skipping Steps 1-5 for a 'similar' problem. Trace one small input (loop range, path, result at each level).
 
 ### P2 Sum of first N
 - **Recursion limit again (said 1001 in P1 and P2; 10,000 once).** Limit is 1000 (now solid); function name sys.setrecursionlimit told twice, user said "don't know" - re-ask at revision. Error named "memory full"; it is RecursionError. Revision Q: "Default limit, error name, and which function raises it?"
@@ -86,6 +88,16 @@ Each entry: problem, where I struggled, and the question to ask me at revision t
 - **Stray print** at the bottom again (4th and 5th time).
 - **Complexity.** Asked for the explanation instead of deriving it. O(n·4^n) time, O(n) extra space plus output. Revision Q: "Why 4^n and not 3^n, and where does the extra factor of n come from?"
 - Strengths: Steps 1-5 answered well (counts 9/16/12/27, the [""] start, fresh list vs infinite loop, DFS one branch at a time); recursion, keypad map, and backtracking (append/recurse/pop) correct on first try.
+
+### P10 Combinations
+- **Skipped Steps 1-5** (said it is similar to Subsets/Letter Combinations).
+- **Root cause (own words): skipped the dry run.** Wrote the code and ran it without tracing it by hand. A dry run of combine(4, 3) would have shown [1,3,3] / [4,2,...] right away; instead I patched the symptom with a filter. Revision Q: "Dry-run combine(4, 3) on paper: loop range at each level and each path."
+- **Wrong next start: `helper(num+1, path)` instead of `helper(i, path)`.** The next pick must come after the number just chosen, not after the parent's start. Because of this, numbers repeat ([1,3,3]) and appear out of order ([1,4,3]). Revision Q: "After picking i, where does the next number start, and why?"
+- **Patched with a filter: `path[0] < path[-1]` in the base case.** It only checks the first and last items, so it happens to work for k=2. It breaks k=1 (returns []), and k=3 gives 15 results instead of 4. Revision Q: "Why is fixing the start index better than filtering at the leaf?"
+- **Base case with no unconditional return.** When len(path)==k but the filter fails, recursion keeps going past k, so n=20, k=10 never finishes. Revision Q: "What happens if the base case doesn't always stop at len(path)==k?"
+- **Stray print** at the bottom again (6th time).
+- **Asked for full code** after the explanation and the step-by-step fix guide, without answering Q1-Q3 or "what does num mean?". Revision Q: "Rewrite combine from scratch without looking."
+- Strengths: copy on append, append/recurse/pop backtracking, and the for-loop-with-start shape were all correct on the first try.
 
 ## Concepts mastered
 - Base case n <= 0 prevents infinite recursion on negatives.
